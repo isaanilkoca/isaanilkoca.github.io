@@ -1,0 +1,60 @@
+/* Precious Chase card + case study (precious-chase.html). Real gameplay plays in a phone; the glow behind it
+   follows the biome on screen (precious-chase.js). Reduced motion: still poster, no loops. */
+.pc-card { --pc: 80, 220, 205; position: relative; overflow: hidden; }
+.pc-content { position: relative; z-index: 1; }
+.pc-stage { --pc: 80, 220, 205; position: relative; height: 400px; margin: -.5rem -1.5rem 1.25rem; overflow: hidden; pointer-events: none; }
+.pc-stage::before { content: ""; position: absolute; inset: -10%; background: radial-gradient(circle at 50% 50%, rgba(var(--pc), .34), rgba(var(--pc), .08) 42%, transparent 66%); transition: opacity .6s ease; }
+.pc-ring { position: absolute; left: 50%; top: 50%; width: 410px; height: 410px; margin: -205px 0 0 -205px; animation: pcSpin 46s linear infinite; }
+.pc-ring text { font: 600 17px 'JetBrains Mono', monospace; letter-spacing: .42em; fill: #ffd36b; }
+.pc-phone { position: absolute; left: 50%; top: 50%; width: 170px; aspect-ratio: 480 / 1044; transform: translate(-50%, -50%) perspective(1100px) rotateY(-13deg) rotateX(5deg);
+  border-radius: 27px; padding: 5px; background: linear-gradient(150deg, #5a6478, #171b24 40%, #39414f); box-shadow: 0 26px 60px rgba(0,0,0,.6), 0 0 70px rgba(var(--pc), .28); transition: box-shadow .9s ease; }
+.pc-phone video, .pc-phone img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 22px; background: #0b0d18; }
+.pc-phone { animation: pcFloat 6s ease-in-out infinite; }
+.pc-coin { position: absolute; width: 22px; height: 22px; border-radius: 50%; border: 5px solid #ffc93c; box-shadow: 0 0 14px rgba(255,201,60,.55), inset 0 0 3px #8a5a00; opacity: 0; animation: pcCoin 5.5s ease-in infinite; }
+.pc-coin:nth-of-type(1) { left: 14%; } .pc-coin:nth-of-type(2) { left: 82%; animation-delay: -1.8s; transform: scale(.7); }
+.pc-coin:nth-of-type(3) { left: 24%; animation-delay: -3.4s; } .pc-coin:nth-of-type(4) { left: 74%; animation-delay: -4.6s; }
+.pc-biome { position: absolute; left: 0; right: 0; bottom: .6rem; text-align: center; font: 600 .66rem 'JetBrains Mono', monospace; letter-spacing: .18em; text-transform: uppercase; color: rgb(var(--pc)); text-shadow: 0 1px 8px #000, 0 0 3px #000; transition: color .9s ease; }
+@keyframes pcSpin { to { transform: rotate(360deg); } }
+@keyframes pcFloat { 50% { transform: translate(-50%, -52%) perspective(1100px) rotateY(-7deg) rotateX(3deg); } }
+@keyframes pcCoin { 0% { top: 30%; opacity: 0; scale: .25; } 18% { opacity: .95; } 80% { opacity: .95; } 100% { top: 102%; opacity: 0; scale: 1.25; } }
+@media (min-width: 900px) {
+  .pc-card .pc-content { max-width: 60%; }
+  .pc-card .pc-stage { position: absolute; inset: 0 0 0 auto; width: 40%; height: auto; margin: 0; }
+  .pc-card .pc-phone { width: 232px; border-radius: 35px; } .pc-card .pc-phone video { border-radius: 30px; }
+  .pc-card .pc-ring { width: 590px; height: 590px; margin: -295px 0 0 -295px; }
+}
+
+/* release track: the line fills up to the current step once it scrolls into view */
+.pc-track { position: relative; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin-top: 1.4rem; padding: 0; list-style: none; }
+.pc-track::before, .pc-track::after { content: ""; position: absolute; top: 8px; left: 10%; height: 2px; width: 80%; background: rgba(255,255,255,.1); }
+.pc-track::after { background: linear-gradient(90deg, #0A84FF, #ffc93c); width: 60%; transform: scaleX(0); transform-origin: 0 50%; transition: transform 1.8s cubic-bezier(.4,0,.2,1) .2s; }
+.pc-track.on::after { transform: scaleX(1); }
+.pc-track li { position: relative; z-index: 1; display: grid; justify-items: center; gap: .45rem; text-align: center; font-size: .7rem; line-height: 1.35; color: #8a8a96; }
+.pc-track i { width: 18px; height: 18px; border-radius: 50%; background: #14161d; border: 2px solid rgba(255,255,255,.18); }
+.pc-track .done i { border-color: #0A84FF; background: #0A84FF; } .pc-track .done { color: #d4d4d8; }
+.pc-track .now { color: #ffd36b; font-weight: 600; } .pc-track .now i { border-color: #ffc93c; background: #ffc93c; animation: pcPulse 2s ease-out infinite; }
+@keyframes pcPulse { from { box-shadow: 0 0 0 0 rgba(255,201,60,.5); } to { box-shadow: 0 0 0 13px rgba(255,201,60,0); } }
+
+/* case study only */
+.pc-hero .pc-stage { height: 520px; margin: 0; }
+.pc-hero .pc-phone { width: 218px; border-radius: 33px; } .pc-hero .pc-phone video { border-radius: 28px; }
+.pc-hero .pc-ring { width: 520px; height: 520px; margin: -260px 0 0 -260px; }
+.pc-shots { display: flex; gap: .9rem; margin-top: 1.4rem; overflow-x: auto; padding-bottom: .6rem; scroll-snap-type: x proximity; }
+.pc-shots img { flex: 0 0 auto; width: 178px; height: auto; border-radius: 1.1rem; border: 1px solid rgba(255,255,255,.1); scroll-snap-align: start; }
+.pc-badges { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 1.3rem; }
+.pc-badges figure { width: 84px; text-align: center; font-size: .72rem; line-height: 1.35; color: #a1a1aa; }
+.pc-badges img { width: 76px; height: 76px; margin: 0 auto .45rem; border-radius: 50%; border: 2px solid rgba(255,201,60,.45); }
+.pc-diary { position: relative; margin-top: 1.6rem; padding: 0 0 0 2rem; list-style: none; display: grid; gap: 1.35rem; }
+.pc-diary::before { content: ""; position: absolute; left: 7px; top: 8px; bottom: 8px; width: 2px; background: linear-gradient(#0A84FF, #ffc93c 85%, rgba(255,255,255,.12)); }
+.pc-diary li { position: relative; }
+.pc-diary li::before { content: ""; position: absolute; left: -2rem; top: .38rem; width: 16px; height: 16px; box-sizing: border-box; border-radius: 50%; background: #08080b; border: 3px solid #0A84FF; }
+.pc-diary li.now::before { border-color: #ffc93c; animation: pcPulse 2s ease-out infinite; } .pc-diary li.next::before { border-color: #4a4a55; }
+.pc-diary b { color: #f4f4f5; font-weight: 600; } .pc-diary p { margin-top: .25rem; color: #a1a1aa; font-size: .92rem; line-height: 1.65; }
+.pc-in { opacity: 0; transform: translateY(16px); transition: opacity .6s ease, transform .6s cubic-bezier(.22,1,.36,1); } .pc-in.on { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .pc-ring, .pc-phone, .pc-coin, .pc-track .now i, .pc-diary li.now::before { animation: none; } .pc-coin { display: none; }
+  .pc-track::after, .pc-in { transition: none; } .pc-in { opacity: 1; transform: none; }
+}
+.pc-stage { -webkit-mask-image: linear-gradient(90deg, transparent, #000 16%, #000 84%, transparent); mask-image: linear-gradient(90deg, transparent, #000 16%, #000 84%, transparent); }
+.pc-hero .pc-stage::before { background: radial-gradient(closest-side, rgba(var(--pc), .34), rgba(var(--pc), .08) 55%, transparent 92%); }
+#lessons .cs-table td:first-child { white-space: normal; min-width: 13rem; }

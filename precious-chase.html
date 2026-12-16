@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Precious Chase — Case Study · İsa Anıl Koca</title>
+  <meta name="description" content="Precious Chase: an iPhone endless runner built with SpriteKit, SwiftUI and StoreKit 2, and everything it took to bring it to App Review." />
+  <link rel="stylesheet" href="tailwind.css?v=20260929" />
+  <link rel="stylesheet" href="precious-chase.css?v=1" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/lucide@0.577.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root { color-scheme: dark; }
+
+    html { scroll-behavior: smooth; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+    body {
+      background-color: #08080b;
+      color: #e4e4e7;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    #matrix {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -2;
+      pointer-events: none;
+    }
+
+    .aurora {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      transform: translateZ(0);
+      will-change: transform;
+      background:
+        radial-gradient(680px circle at 78% -8%, rgba(10, 132, 255, 0.16), transparent 60%),
+        radial-gradient(560px circle at 8% 8%, rgba(56, 152, 255, 0.08), transparent 55%),
+        radial-gradient(900px circle at 50% 120%, rgba(10, 132, 255, 0.07), transparent 60%);
+    }
+    .eyebrow {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: #6b6b78;
+    }
+
+    h1, h2, h3 { text-wrap: balance; }
+
+    .hairline { border-color: rgba(255, 255, 255, 0.07); }
+
+    .card {
+      background: rgba(13, 13, 17, 0.86);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+    .card-hover { transition: border-color .35s ease, background .35s ease, transform .35s ease; }
+    .card-hover:hover {
+      border-color: rgba(10, 132, 255, 0.35);
+      background: rgba(13, 19, 30, 0.9);
+      transform: translateY(-3px);
+    }
+
+    .chip {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      letter-spacing: 0.01em;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(255, 255, 255, 0.02);
+      color: #b8b8c2;
+    }
+    a.chip:hover { border-color: rgba(10,132,255,0.4); color: #dfe7f0; }
+
+    /* ── Yüküm featured card + truck-loading animation ──
+       Principles: animation stays behind/right of the text and never overlaps it, plays ONCE when the card
+       scrolls into view, ends with a loaded truck and stops; reduced-motion users see the final frame. */
+    .yk-card { position: relative; overflow: hidden; }
+    .yk-content { position: relative; z-index: 1; }
+    .yk-anim { position: relative; margin: -.5rem -1.5rem 1rem; height: 230px; pointer-events: none; }
+    .yk-anim svg { position: absolute; inset: 0; }
+    .yk-anim svg { width: 100%; height: 100%; }
+    @media (min-width: 900px) {
+      .yk-content { max-width: 52%; }
+      .yk-anim { position: absolute; top: 0; bottom: 0; right: 0; left: auto; width: 50%; margin: 0; height: auto; }
+      .yk-anim:not(.is-3d) svg { left: auto; right: 10px; top: 50%; transform: translateY(-50%); width: 45%; height: 280px; opacity: .6; }
+      .yk-card::after { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+        background: linear-gradient(90deg, rgba(13,13,17,0.95) 0%, rgba(13,13,17,0.85) 48%, rgba(13,13,17,0) 70%); }
+    }
+    .yk-badge { font-family: 'JetBrains Mono', monospace; font-size: .68rem; letter-spacing: .14em; text-transform: uppercase;
+      color: #f5a35f; border: 1px solid rgba(242,107,29,.35); background: rgba(242,107,29,.08); border-radius: 9999px; padding: .2rem .6rem; }
+    .yk-stats { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: .5rem; margin-top: 1.1rem; }
+    @media (min-width: 640px) { .yk-stats { grid-template-columns: repeat(4, minmax(0,1fr)); } }
+    .yk-stat { border: 1px solid rgba(255,255,255,.07); background: rgba(255,255,255,.02); border-radius: .75rem; padding: .55rem .7rem; }
+    .yk-stat b { display: block; font-size: 1.05rem; color: #f4f4f5; font-weight: 700; }
+    .yk-stat span { font-size: .7rem; color: #8a8a96; }
+    .yk-links { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.25rem; }
+    .yk-btn { display: inline-flex; align-items: center; gap: .45rem; font-size: .85rem; font-weight: 600; border-radius: 9999px; padding: .5rem 1rem;
+      border: 1px solid rgba(255,255,255,.1); color: #e4e4e7; transition: border-color .2s ease, background .2s ease; }
+    .yk-btn:hover { border-color: rgba(10,132,255,.5); background: rgba(10,132,255,.08); }
+    .yk-btn.primary { background: #0A84FF; border-color: #0A84FF; color: #fff; }
+    .yk-btn.primary:hover { background: #2a95ff; }
+
+    /* real-time 3D (yukum-truck.js): canvas fills its box; the SVG stays only as a no-WebGL fallback */
+    .yk-canvas { position: absolute; inset: 0; width: 100% !important; height: 100% !important; display: block;
+      -webkit-mask-image: radial-gradient(ellipse 78% 74% at 52% 52%, #000 62%, transparent 100%); mask-image: radial-gradient(ellipse 78% 74% at 52% 52%, #000 62%, transparent 100%); }
+    .yk-anim.is-3d, .cs-hero-anim.is-3d { overflow: hidden; }
+    .yk-credit { margin-top: .9rem; font-size: .68rem; color: #5f5f6b; }
+    .yk-credit a { color: #7b8796; text-decoration: underline; text-underline-offset: 2px; }
+    .yk-fallback { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+
+    .cs-top { position: sticky; top: 0; z-index: 10; display: flex; justify-content: space-between; gap: .75rem; padding: .9rem 1.25rem;
+      background: rgba(8,8,11,.82); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(255,255,255,.06); }
+    .cs-main { max-width: 64rem; margin: 0 auto; padding: 2rem 1rem 5rem; }
+    @media (min-width: 640px) { .cs-main { padding: 3rem 2rem 6rem; } }
+    .cs-hero { display: grid; gap: 1.5rem; padding: 1.5rem; }
+    @media (min-width: 900px) { .cs-hero { grid-template-columns: 1.15fr .85fr; align-items: center; padding: 2.25rem; } }
+    .cs-hero h1 { margin-top: .6rem; font-size: clamp(1.8rem, 4vw, 2.6rem); line-height: 1.12; font-weight: 800; letter-spacing: -.02em; color: #fafafa; }
+    .cs-lead { margin-top: .9rem; color: #a1a1aa; line-height: 1.7; }
+    .cs-lead b, .cs-sec b { color: #e4e4e7; font-weight: 600; }
+    .cs-hero-anim { position: relative; height: 340px; margin: 0 -1rem; }
+    .cs-hero-anim svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .cs-hero-anim svg { width: 100%; height: 100%; }
+    .cs-toc { display: flex; flex-wrap: wrap; gap: .4rem; margin: 2rem 0 1rem; }
+    .cs-toc a { font-family: 'JetBrains Mono', monospace; font-size: .74rem; color: #a1a1aa; border: 1px solid rgba(255,255,255,.08);
+      border-radius: 9999px; padding: .3rem .75rem; transition: color .2s, border-color .2s; }
+    .cs-toc a:hover { color: #fff; border-color: rgba(10,132,255,.5); }
+    .cs-sec { padding-top: 3rem; scroll-margin-top: 4.5rem; }
+    .cs-sec h2 { margin-top: .5rem; font-size: 1.6rem; font-weight: 700; color: #f4f4f5; letter-spacing: -.01em; }
+    .cs-sec h3 { margin-top: 1.6rem; font-size: 1.05rem; font-weight: 600; color: #f4f4f5; }
+    .cs-sec > p, .cs-note { margin-top: .9rem; color: #a1a1aa; line-height: 1.75; }
+    .cs-note { font-size: .9rem; }
+    .cs-sec code, .cs-table code { font-family: 'JetBrains Mono', monospace; font-size: .82em; color: #82d9d0; }
+    .cs-grid2 { display: grid; gap: 1rem; margin-top: 1.25rem; }
+    @media (min-width: 720px) { .cs-grid2 { grid-template-columns: 1fr 1fr; } }
+    .cs-box { padding: 1.25rem 1.4rem; }
+    .cs-box h3 { margin: 0; display: flex; align-items: center; gap: .5rem; }
+    .cs-box ul, .cs-ul { margin-top: .8rem; padding-left: 1.1rem; list-style: disc; color: #a1a1aa; font-size: .92rem; line-height: 1.7; }
+    .cs-box li + li, .cs-ul li + li { margin-top: .35rem; }
+    .cs-box li::marker, .cs-ul li::marker { color: #0A84FF; }
+    .cs-pre { margin-top: 1.1rem; font-family: 'JetBrains Mono', monospace; font-size: .74rem; line-height: 1.6; color: #b8c8d8;
+      background: rgba(255,255,255,.025); border: 1px solid rgba(255,255,255,.07); border-radius: .9rem; padding: 1rem 1.1rem; overflow-x: auto; }
+    .cs-ol { margin-top: .9rem; padding-left: 1.2rem; list-style: decimal; color: #a1a1aa; line-height: 1.7; }
+    .cs-ol li + li { margin-top: .5rem; }
+    .cs-ol li::marker { color: #0A84FF; font-weight: 600; }
+    .cs-table { margin-top: 1.2rem; overflow-x: auto; border: 1px solid rgba(255,255,255,.07); border-radius: .9rem; }
+    .cs-table table { width: 100%; border-collapse: collapse; font-size: .86rem; min-width: 560px; }
+    .cs-table th { text-align: left; font-family: 'JetBrains Mono', monospace; font-size: .7rem; letter-spacing: .12em; text-transform: uppercase;
+      color: #6b6b78; background: rgba(255,255,255,.02); padding: .7rem .9rem; }
+    .cs-table td { padding: .7rem .9rem; color: #b8b8c2; border-top: 1px solid rgba(255,255,255,.06); vertical-align: top; line-height: 1.55; }
+    .cs-table td:first-child { color: #e4e4e7; font-weight: 600; white-space: nowrap; }
+    .cs-steps { margin-top: 1.4rem; display: grid; gap: .7rem; }
+    .cs-steps li { display: flex; gap: .9rem; align-items: flex-start; border: 1px solid rgba(255,255,255,.07); background: rgba(13,13,17,.86);
+      border-radius: .9rem; padding: .85rem 1rem; }
+    .cs-step { flex: none; width: 2rem; height: 2rem; display: grid; place-items: center; border-radius: .6rem; font-weight: 700;
+      font-family: 'JetBrains Mono', monospace; color: #f5a35f; background: rgba(242,107,29,.1); border: 1px solid rgba(242,107,29,.3); }
+    .cs-steps b { color: #f4f4f5; font-weight: 600; }
+    .st { display: inline-block; font-family: 'JetBrains Mono', monospace; font-size: .68rem; padding: .15rem .5rem; border-radius: 9999px; white-space: nowrap; }
+    .st.ok { color: #6ee7a0; background: rgba(52,199,89,.1); border: 1px solid rgba(52,199,89,.3); }
+    .st.part { color: #f5c26b; background: rgba(245,166,35,.1); border: 1px solid rgba(245,166,35,.3); }
+    .st.no { color: #a1a1aa; background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.12); }
+    .cs-link { color: #6cb6ff; text-decoration: underline; text-underline-offset: 3px; }
+    .cs-link:hover { color: #a9d4ff; }
+    #brief .cs-table td:last-child { white-space: nowrap; }
+    #brief .cs-table td:first-child, #choices .cs-table td:first-child { white-space: normal; min-width: 11rem; }
+    .cs-code { font-size: .78rem; line-height: 1.65; color: #d4d4d8; }
+    .cs-code .k { color: #ff7ab2; } .cs-code .t { color: #6bd4ff; } .cs-code .s { color: #ff8170; } .cs-code .c { color: #7f8c98; }
+    .cs-steps p { margin-top: .2rem; color: #a1a1aa; font-size: .9rem; line-height: 1.6; }
+  </style>
+</head>
+<body class="font-sans antialiased">
+  <div class="aurora" aria-hidden="true"></div>
+
+  <header class="cs-top">
+    <a href="index.html#precious-chase" class="yk-btn"><i data-lucide="arrow-left" class="w-4 h-4"></i> Portfolio</a>
+    <a href="https://github.com/isaanilkoca/PreciousChase" target="_blank" rel="noopener" class="yk-btn"><i data-lucide="github" class="w-4 h-4"></i> Project page</a>
+  </header>
+
+  <main class="cs-main">
+    <section class="cs-hero pc-hero card rounded-2xl">
+      <div>
+        <p class="eyebrow">Case study · iOS game · December 2026</p>
+        <h1>Precious Chase — from an empty project to App Review</h1>
+        <p class="cs-lead">An endless runner for iPhone with <b>SpriteKit</b> gameplay, a <b>SwiftUI</b> interface and <b>StoreKit 2</b> purchases.
+        All art and sound is generated in code. This page covers how it works and what it took to get it ready for the App Store.</p>
+        <div class="yk-stats">
+          <div class="yk-stat"><b>~6,600</b><span>lines of Swift</span></div>
+          <div class="yk-stat"><b>9</b><span>in-app purchases</span></div>
+          <div class="yk-stat"><b>32</b><span>unit tests</span></div>
+          <div class="yk-stat"><b>0</b><span>third-party libraries</span></div>
+        </div>
+        <ol class="pc-track" aria-label="Release progress">
+              <li class="done"><i></i>Built &amp; tested</li><li class="done"><i></i>TestFlight on iPhone</li><li class="done"><i></i>19 items submitted</li><li class="now"><i></i>In App Review</li><li><i></i>App Store</li>
+            </ol>
+      </div>
+      <div class="pc-stage" data-pc-stage aria-hidden="true">
+              <svg class="pc-ring" viewBox="0 0 520 520"><defs><path id="pcArc" d="M260 260 m-226 0 a226 226 0 1 1 452 0 a226 226 0 1 1 -452 0"/></defs>
+                <circle cx="260" cy="260" r="248" fill="none" stroke="#ffc93c" stroke-opacity=".5" stroke-width="3"/><circle cx="260" cy="260" r="206" fill="none" stroke="#ffc93c" stroke-opacity=".28" stroke-width="2"/>
+                <text textLength="1390"><textPath href="#pcArc">ᚱᚢᚾ ᚦᛖ ᚱᛁᚾᚷ ✦ ᚲᚨᛏᚲᚺ ᚦᛖ ᚦᛁᛖᚠ ✦ ᚱᚢᚾ ᚦᛖ ᚱᛁᚾᚷ ✦ ᚲᚨᛏᚲᚺ ✦</textPath></text></svg>
+              <span class="pc-coin"></span><span class="pc-coin"></span><span class="pc-coin"></span><span class="pc-coin"></span>
+              <div class="pc-phone"><video data-src="precious-chase/gameplay.mp4" poster="precious-chase/poster.jpg" muted loop playsinline preload="none"></video></div>
+              <div class="pc-biome">Glowmoss Forest</div>
+            </div>
+    </section>
+
+    <nav class="cs-toc" aria-label="Contents">
+      <a href="#game">The game</a><a href="#engineering">Engineering</a><a href="#shop">Purchases</a><a href="#gamecenter">Game Center</a><a href="#quality">Quality</a><a href="#appstore">Road to the App Store</a><a href="#lessons">Lessons</a><a href="#next">What's next</a>
+    </nav>
+
+    <section id="game" class="cs-sec">
+      <p class="eyebrow">01 — The game</p>
+      <h2>Chase the thief, outrun the horde</h2>
+      <p>You run between two threats: the thief ahead and the goblins behind. Swipe to change lanes, jump over rocks and slide under branches.
+      Catching the thief multiplies the score, then something faster takes the ring: first an imp, then fire wraiths, then a storm colossus.
+      There are five biomes, three weapons, allies who fight beside you, daily missions and a first run that teaches the controls.</p><div class="pc-shots"><img src="precious-chase/01-home.jpg" alt="Home screen with the runed ring" width="414" height="900" loading="lazy" decoding="async"><img src="precious-chase/02-sword.jpg" alt="Running through the forest with a sword" width="414" height="900" loading="lazy" decoding="async"><img src="precious-chase/03-allies.jpg" alt="Crystal Mines at night" width="414" height="900" loading="lazy" decoding="async"><img src="precious-chase/04-wraith.jpg" alt="Ember Caverns chase" width="414" height="900" loading="lazy" decoding="async"><img src="precious-chase/05-colossus.jpg" alt="Frostbound Hollow run" width="414" height="900" loading="lazy" decoding="async"></div>
+    </section>
+
+    <section id="engineering" class="cs-sec">
+      <p class="eyebrow">02 — Engineering</p>
+      <h2>Game logic that knows nothing about drawing</h2>
+      <p>The core (physics, obstacle generation, scoring, difficulty) is plain Swift with no SpriteKit in it. The scene reads the core&rsquo;s state, draws it and plays the matching sound or haptic. That separation is what makes the rules testable.</p>
+      <div class="cs-grid2"><div class="card rounded-2xl cs-box"><h3><i data-lucide="dice-5" class="w-4 h-4 text-accent"></i> Procedural courses</h3><ul><li>A seeded <b>mulberry32</b> generator: the same seed always builds the same course, so a bug can be replayed</li><li>Speed, obstacle density and lane changes grow with distance; a second ramp starts at 2 km</li><li>No obstacle row ever walls off all three lanes — a test checks this on 240 generated courses</li></ul></div><div class="card rounded-2xl cs-box"><h3><i data-lucide="paintbrush" class="w-4 h-4 text-accent"></i> Art drawn in code</h3><ul><li>Heroes, enemies, worlds and weapons are <b>Core Graphics</b> drawings turned into textures at runtime</li><li>One drawing routine can be recoloured for cloaks and enemy themes</li><li>Textures are prepared while the player is on the home screen, so a run starts without a stutter</li></ul></div><div class="card rounded-2xl cs-box"><h3><i data-lucide="audio-lines" class="w-4 h-4 text-accent"></i> A small synthesiser</h3><ul><li>Music and effects are generated with oscillators and played through <b>AVAudioEngine</b></li><li>No audio files in the app</li></ul></div><div class="card rounded-2xl cs-box"><h3><i data-lucide="gauge" class="w-4 h-4 text-accent"></i> Smooth on a real phone</h3><ul><li>Targets 120 Hz on ProMotion displays</li><li>The HUD uses <b>Observation</b>, and the scene writes a value only when it changes, so SwiftUI does not redraw every frame</li><li>Old save files still open after an update; one broken field does not lose the rest</li></ul></div></div>
+    </section>
+
+    <section id="shop" class="cs-sec">
+      <p class="eyebrow">03 — In-app purchases</p>
+      <h2>StoreKit 2 without a server</h2>
+      <p>The shop sells 4 consumable coin packs and 5 permanent products, including a 30-tier season pass. Purchases are verified on the device by StoreKit 2.</p><div class="cs-table"><table><tr><th>Situation</th><th>What the app does</th></tr><tr><td>New phone or reinstall</td><td>Permanent products are read again from Apple; &ldquo;Restore Purchases&rdquo; is in the shop and the About screen</td></tr><tr><td>Refund</td><td>Access to the refunded permanent product is removed, and equipped items fall back to the default</td></tr><tr><td>Coin packs</td><td>Used up in the game, so they are not restored</td></tr><tr><td>Pricing screen</td><td>Prices come from the App Store in the player&rsquo;s currency</td></tr></table></div><p class="cs-note"><b>Fair by design:</b> no loot boxes, no ads, season tiers are earned by playing and never sold, and discounts are real — a unit test checks them.</p>
+    </section>
+
+    <section id="gamecenter" class="cs-sec">
+      <p class="eyebrow">04 — Game Center</p>
+      <h2>2 leaderboards, 7 achievements</h2>
+      <p>High score and longest run are ranked through GameKit. Achievement badges and descriptions are set up in English and Turkish.</p><div class="pc-badges"><figure><img src="precious-chase/ach-firstcatch.jpg" alt="" width="76" height="76" loading="lazy" decoding="async"><figcaption>First Catch</figcaption></figure><figure><img src="precious-chase/ach-wraith.jpg" alt="" width="76" height="76" loading="lazy" decoding="async"><figcaption>Into the Fire</figcaption></figure><figure><img src="precious-chase/ach-colossus.jpg" alt="" width="76" height="76" loading="lazy" decoding="async"><figcaption>Storm Chaser</figcaption></figure><figure><img src="precious-chase/ach-run1000.jpg" alt="" width="76" height="76" loading="lazy" decoding="async"><figcaption>Long Road</figcaption></figure><figure><img src="precious-chase/ach-run5000.jpg" alt="" width="76" height="76" loading="lazy" decoding="async"><figcaption>Endless</figcaption></figure><figure><img src="precious-chase/ach-combo50.jpg" alt="" width="76" height="76" loading="lazy" decoding="async"><figcaption>Ring Master</figcaption></figure><figure><img src="precious-chase/ach-missions.jpg" alt="" width="76" height="76" loading="lazy" decoding="async"><figcaption>Dutiful</figcaption></figure></div>
+    </section>
+
+    <section id="quality" class="cs-sec">
+      <p class="eyebrow">05 — Quality</p>
+      <h2>32 tests on the parts that hurt when they break</h2>
+      <div class="cs-grid2"><div class="card rounded-2xl cs-box"><h3><i data-lucide="trending-up" class="w-4 h-4 text-accent"></i> Difficulty</h3><ul><li>Same seed, same course</li><li>Speed never drops as distance grows</li><li>There is always a way through</li></ul></div><div class="card rounded-2xl cs-box"><h3><i data-lucide="shopping-bag" class="w-4 h-4 text-accent"></i> Catalogue</h3><ul><li>Product IDs in code match the StoreKit file exactly</li><li>Bundles and daily deals are really cheaper</li></ul></div><div class="card rounded-2xl cs-box"><h3><i data-lucide="save" class="w-4 h-4 text-accent"></i> Progress and saves</h3><ul><li>Rewards can be claimed only once</li><li>Saves from older versions still load</li></ul></div><div class="card rounded-2xl cs-box"><h3><i data-lucide="undo-2" class="w-4 h-4 text-accent"></i> Refunds</h3><ul><li>Refunded packs are removed</li><li>A coin refund does not touch permanent items</li></ul></div></div><p class="cs-note">Written with Swift Testing. They cover the game&rsquo;s core rules; there are no UI tests yet.</p>
+    </section>
+
+    <section id="appstore" class="cs-sec">
+      <p class="eyebrow">06 — Road to the App Store</p>
+      <h2>Everything after &ldquo;it works on my phone&rdquo;</h2>
+      <p>Writing the game was one part of the job. This is the rest of it, step by step.</p>
+      <ol class="pc-diary"><li class="pc-in "><b>Real device first</b><p>Developer Mode, device registration and automatic signing on an iPhone 17 Pro. Tested on a poor network, in Airplane Mode and in Low Power Mode.</p></li><li class="pc-in "><b>Purchases tested locally</b><p>A StoreKit configuration file ran the whole shop in Xcode before any product existed on the server.</p></li><li class="pc-in "><b>Legal and privacy groundwork</b><p>Privacy policy, terms, purchase and refund terms, a Turkish KVKK notice and a photosensitivity warning, in two languages, inside the app and on a public site. A privacy manifest ships in the app.</p></li><li class="pc-in "><b>Agreements and compliance</b><p>Paid Apps agreement, tax and banking set-up, and the EU Digital Services Act trader declaration (verification by Apple still in progress).</p></li><li class="pc-in "><b>App Store Connect record</b><p>Bundle ID and SKU, 9 in-app purchases with localised names, prices and review screenshots, 2 leaderboards and 7 achievements.</p></li><li class="pc-in "><b>Three builds uploaded</b><p>Archive and upload are scripted with <code>xcodebuild</code>. Build 2 added refund handling and a button fix; build 3 added the in-app shortcut to the per-app language setting.</p></li><li class="pc-in "><b>Store page in two languages</b><p>Name, subtitle, description, keywords and screenshots; content rights, age rating (13+) and the &ldquo;Data Not Collected&rdquo; privacy label; free, in 174 countries and regions.</p></li><li class="pc-in "><b>TestFlight</b><p>Installed the exact store build on my iPhone through an internal test group, then checked sandbox purchases, restore and the language shortcut.</p></li><li class="pc-in "><b>Submitted on 16 December 2026</b><p>19 items in one submission: the app, 9 purchases, 2 leaderboards and 7 achievements.</p></li><li class="pc-in now"><b>In App Review</b><p>Waiting for Apple&rsquo;s result.</p></li><li class="pc-in next"><b>Release</b><p>Manual release after approval, so I choose the moment it goes live.</p></li></ol>
+    </section>
+
+    <section id="lessons" class="cs-sec">
+      <p class="eyebrow">07 — Lessons</p>
+      <h2>What the process taught me</h2>
+      <div class="cs-table"><table><tr><th>What happened</th><th>What I took from it</th></tr><tr><td>A subtitle one character over the 30-character limit stopped the whole page from saving</td><td>Reload and check after every save; a click on Save proves nothing</td></tr><tr><td>My screenshots were the wrong size for the required iPhone slot</td><td>Check Apple&rsquo;s accepted pixel sizes before exporting</td></tr><tr><td>Refunded packs stayed unlocked in build 1</td><td>Handle <code>revocationDate</code> from day one, and test it</td></tr><tr><td>I first planned to call the fantasy violence &ldquo;infrequent&rdquo;</td><td>Weapons appear every few hundred metres, so I answered &ldquo;frequent&rdquo; and accepted 13+ instead of 9+</td></tr><tr><td>Purchases and Game Center items are not attached to the app automatically</td><td>Add every item to the same submission, or they miss the first review</td></tr></table></div>
+    </section>
+
+    <section id="next" class="cs-sec">
+      <p class="eyebrow">08 — What's next</p>
+      <h2>Status and source</h2>
+      <p>Version 1.0 was submitted on 16 December 2026 and is waiting for App Review. After launch I plan new seasons and skins, UI tests and continuous integration.</p>
+      <p><b>How it was built:</b> the concept, the decisions and the device testing are mine; I developed it with <b>Claude Code</b> as an AI pair programmer.</p>
+      <p><b>Source:</b> this is a commercial game, so the code is in a private repository. I am happy to walk through it in an interview.</p>
+      <div class="yk-links">
+        <a href="https://github.com/isaanilkoca/PreciousChase" target="_blank" rel="noopener" class="yk-btn primary"><i data-lucide="github" class="w-4 h-4"></i> Project page</a>
+        <a href="https://isaanilkoca.github.io/PreciousChase/" target="_blank" rel="noopener" class="yk-btn"><i data-lucide="shield-check" class="w-4 h-4"></i> Support &amp; privacy</a>
+        <a href="index.html#precious-chase" class="yk-btn"><i data-lucide="arrow-left" class="w-4 h-4"></i> Back to projects</a>
+      </div>
+    </section>
+  </main>
+
+  <script>lucide.createIcons();</script>
+  <script src="precious-chase.js?v=1"></script>
+</body>
+</html>
