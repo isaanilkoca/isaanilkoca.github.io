@@ -7,6 +7,7 @@
   <meta name="description" content="İsa Anıl Koca — Computer Engineer and iOS developer. Native iOS & Android apps in Swift, SwiftUI and Kotlin, built with a multi-agent AI workflow (Claude Code, Codex, Antigravity, OpenCode): MVVM, VIPER, RxSwift, SpriteKit games, Core ML, and agentic development with the Claude Code CLI." />
 
   <link rel="stylesheet" href="tailwind.css?v=20260929" />
+  <link rel="stylesheet" href="precious-chase.css?v=1" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -537,7 +538,7 @@
         <p class="eyebrow mb-3">02 — Projects</p>
         <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-zinc-50">Projects</h2>
         <p class="mt-4 text-zinc-500 max-w-xl text-sm sm:text-base">
-          34 public repositories on GitHub &mdash; mostly native iOS and Android apps built as
+          35 public repositories on GitHub &mdash; mostly native iOS and Android apps built as
           separate platform-specific codebases. Highlights below; the rest are grouped by area.
         </p>
       </div>
@@ -757,33 +758,55 @@
         </p>
 
         <div class="mt-6 grid sm:grid-cols-2 gap-4">
-                    <article class="card card-hover rounded-2xl p-6 sm:col-span-2">
-            <div class="flex items-start justify-between">
-              <div class="w-10 h-10 rounded-xl bg-white/[0.04] border hairline grid place-items-center">
-                <i data-lucide="swords" class="w-5 h-5 text-accentSoft"></i>
-              </div>
-              <span class="font-mono text-xs text-emerald-400">Latest &middot; pre-release</span>
+                    <article class="card card-hover rounded-2xl p-6 sm:col-span-2 pc-card" id="precious-chase">
+            <div class="pc-stage" data-pc-stage aria-hidden="true">
+              <svg class="pc-ring" viewBox="0 0 520 520"><defs><path id="pcArc" d="M260 260 m-226 0 a226 226 0 1 1 452 0 a226 226 0 1 1 -452 0"/></defs>
+                <circle cx="260" cy="260" r="248" fill="none" stroke="#ffc93c" stroke-opacity=".5" stroke-width="3"/><circle cx="260" cy="260" r="206" fill="none" stroke="#ffc93c" stroke-opacity=".28" stroke-width="2"/>
+                <text textLength="1390"><textPath href="#pcArc">ᚱᚢᚾ ᚦᛖ ᚱᛁᚾᚷ ✦ ᚲᚨᛏᚲᚺ ᚦᛖ ᚦᛁᛖᚠ ✦ ᚱᚢᚾ ᚦᛖ ᚱᛁᚾᚷ ✦ ᚲᚨᛏᚲᚺ ✦</textPath></text></svg>
+              <span class="pc-coin"></span><span class="pc-coin"></span><span class="pc-coin"></span><span class="pc-coin"></span>
+              <div class="pc-phone"><video data-src="precious-chase/gameplay.mp4" poster="precious-chase/poster.jpg" muted loop playsinline preload="none"></video></div>
+              <div class="pc-biome">Glowmoss Forest</div>
             </div>
-            <h4 class="mt-4 text-lg font-semibold text-zinc-100">Precious Chase &mdash; endless runner for iPhone</h4>
-            <p class="mt-2 text-sm text-zinc-400 leading-relaxed">
-              My most recent game: a vertical endless runner where you chase a thief through five hand-built biomes
-              (Glowmoss Forest, Crystal Mines, Ember Caverns, Frostbound Hollow, Sunset Ruins). Swipe to change lanes, jump rocks, slide under branches,
-              grab rings and comets, and pick up a <span class="text-zinc-300">sword, hammer or lasso</span> to fight imps, wraiths and colossi on the way to catching the thief.
-              Courses come from a seeded <span class="text-zinc-300">mulberry32</span> generator, and difficulty was balanced with a bot simulation.
-              Gameplay runs on <span class="text-zinc-300">SpriteKit</span> inside a <span class="text-zinc-300">SwiftUI</span> shell, observed through the <span class="text-zinc-300">Observation</span> framework.
-              All artwork is drawn in code (no image assets), music and sound effects are synthesised at runtime with <span class="text-zinc-300">AVAudioEngine</span>,
-              and the shop uses <span class="text-zinc-300">StoreKit 2</span> with consumable coins and non-consumable gear.
-              No account, server, analytics or ads: progress is stored on the device. English and Turkish, around 4,300 lines of Swift.
-            </p>
-            <div class="mt-4 flex flex-wrap gap-2">
-              <span class="chip rounded-md px-2 py-1">SpriteKit</span>
-              <span class="chip rounded-md px-2 py-1">SwiftUI</span>
-              <span class="chip rounded-md px-2 py-1">Observation</span>
-              <span class="chip rounded-md px-2 py-1">StoreKit 2</span>
-              <span class="chip rounded-md px-2 py-1">AVAudioEngine</span>
-              <span class="chip rounded-md px-2 py-1">Procedural generation</span>
-              <span class="chip rounded-md px-2 py-1">Haptics</span>
-              <span class="chip rounded-md px-2 py-1">iOS 17+</span>
+            <div class="pc-content">
+              <div class="flex items-start justify-between">
+                <img src="precious-chase/icon.png" alt="Precious Chase app icon" width="48" height="48" class="rounded-xl" loading="lazy" decoding="async">
+                <span class="yk-badge">In App Review</span>
+              </div>
+              <h4 class="mt-4 text-lg font-semibold text-zinc-100">Precious Chase &mdash; endless runner for iPhone</h4>
+              <p class="mt-2 text-sm text-zinc-400 leading-relaxed">
+                A thief has your ring and a goblin horde is right behind you. My own game, taken from an empty Xcode project to
+                <span class="text-zinc-300">App Review</span>: swipe, jump and slide through five biomes, pick up a sword, hammer or lasso, and catch the thief.
+                Gameplay runs on <span class="text-zinc-300">SpriteKit</span> inside a <span class="text-zinc-300">SwiftUI</span> shell. Every character and world is
+                <span class="text-zinc-300">drawn in code</span>, and all music and sound is synthesised with <span class="text-zinc-300">AVAudioEngine</span> &mdash; no image or audio files, no third-party libraries.
+                The shop uses <span class="text-zinc-300">StoreKit 2</span> with a 30-tier season pass, restores and refund handling; <span class="text-zinc-300">Game Center</span> adds leaderboards and achievements.
+              </p>
+              <div class="yk-stats">
+                <div class="yk-stat"><b>9</b><span>in-app purchases</span></div>
+                <div class="yk-stat"><b>32</b><span>unit tests</span></div>
+                <div class="yk-stat"><b>174</b><span>countries set up</span></div>
+                <div class="yk-stat"><b>0</b><span>third-party libraries</span></div>
+              </div>
+              <ol class="pc-track" aria-label="Release progress">
+              <li class="done"><i></i>Built &amp; tested</li><li class="done"><i></i>TestFlight on iPhone</li><li class="done"><i></i>19 items submitted</li><li class="now"><i></i>In App Review</li><li><i></i>App Store</li>
+            </ol>
+              <div class="mt-6 flex flex-wrap gap-2">
+                <span class="chip rounded-md px-2 py-1">SpriteKit</span>
+                <span class="chip rounded-md px-2 py-1">SwiftUI · Observation</span>
+                <span class="chip rounded-md px-2 py-1">StoreKit 2</span>
+                <span class="chip rounded-md px-2 py-1">GameKit · Game Center</span>
+                <span class="chip rounded-md px-2 py-1">AVAudioEngine</span>
+                <span class="chip rounded-md px-2 py-1">Core Graphics art</span>
+                <span class="chip rounded-md px-2 py-1">Procedural generation</span>
+                <span class="chip rounded-md px-2 py-1">Swift Testing</span>
+                <span class="chip rounded-md px-2 py-1">TestFlight</span>
+                <span class="chip rounded-md px-2 py-1">App Store Connect</span>
+                <span class="chip rounded-md px-2 py-1">EN + TR</span>
+                <span class="chip rounded-md px-2 py-1">iOS 17+</span>
+              </div>
+              <div class="yk-links">
+                <a href="precious-chase.html" class="yk-btn primary">Read the case study <i data-lucide="arrow-right" class="w-4 h-4"></i></a>
+                <a href="https://github.com/isaanilkoca/PreciousChase" target="_blank" rel="noopener" class="yk-btn"><i data-lucide="github" class="w-4 h-4"></i> Project page</a>
+              </div>
             </div>
           </article>
 
@@ -1648,6 +1671,7 @@
     import('./intro-3d.js?v=20261117b').catch(function (err) { console.warn('3D world unavailable:', err); document.documentElement.classList.add('no-intro'); });
   </script>
   <script type="module" src="yukum-truck.js?v=4"></script>
+  <script src="precious-chase.js?v=1"></script>
   <script>
     // Robot × human fingertips: the clip plays once when the card comes into view; the fingertips meet on camera,
     // a warm spark lights at the contact, and it holds on the last frame. Leaving and re-entering replays it.
