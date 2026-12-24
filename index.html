@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -236,98 +236,6 @@
     .yk-credit a { color: #7b8796; text-decoration: underline; text-underline-offset: 2px; }
     .yk-fallback { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
 
-    /* ══ 3D world + intro (intro-3d.js) ══ */
-    #world { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -2; display: block; pointer-events: none; }
-    /* calm column behind the text so the animated background stays at the edges */
-    #scrim { position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: 1; transition: opacity .6s ease;
-      background: linear-gradient(90deg, transparent 0%, rgba(8,8,11,.78) 20%, rgba(8,8,11,.86) 50%, rgba(8,8,11,.78) 80%, transparent 100%); }
-    .intro-on:not(.no-intro) #scrim { opacity: 0; }
-    @media (max-width: 900px) { #scrim { background: rgba(8,8,11,.72); } }
-    #flash { position: fixed; inset: 0; z-index: 40; pointer-events: none; opacity: 0;
-      background: radial-gradient(circle at 50% 50%, #ffffff 0%, #dfe9ff 20%, #3d7bff 55%, #05070d 100%); }
-    #progress { position: fixed; top: 0; left: 0; right: 0; height: 2px; z-index: 60; transform-origin: 0 50%; transform: scaleX(0);
-      background: linear-gradient(90deg, #1d3f9e, #3d7bff 55%, #dfe8ff); pointer-events: none; }
-
-    #intro { position: relative; height: 620vh; }
-    .no-intro #intro { display: none; }
-    .intro-stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
-    .intro-stage::after { content: ""; position: absolute; inset: 0; pointer-events: none;
-      background: linear-gradient(180deg, rgba(5,7,13,.55) 0%, transparent 22%, transparent 55%, rgba(5,7,13,.82) 100%); }
-    .cap { position: absolute; z-index: 2; left: clamp(1.25rem, 6vw, 5rem); right: 1.25rem; bottom: clamp(5.5rem, 15vh, 9rem); max-width: 34rem;
-      opacity: 0; transform: translateY(28px); filter: blur(6px); transition: opacity .6s ease, transform .7s cubic-bezier(.22,1,.36,1), filter .6s ease; pointer-events: none; }
-    .cap.on { opacity: 1; transform: none; filter: none; }
-    .cap .num { font-family: 'JetBrains Mono', monospace; font-size: .75rem; letter-spacing: .22em; color: #3d7bff; }
-    .cap h3, .cap .name { margin-top: .5rem; font-weight: 800; letter-spacing: -.03em; line-height: 1.02; color: #fafafa;
-      font-size: clamp(2.2rem, 6.2vw, 4.6rem); text-shadow: 0 6px 40px rgba(0,0,0,.6); }
-    .cap .name { background: linear-gradient(100deg, #ffffff 20%, #a9c4ff 62%, #3d7bff 100%); -webkit-background-clip: text; background-clip: text; color: transparent; text-shadow: none; }
-    .cap p.sub { margin-top: .9rem; color: #c3c8d6; font-size: clamp(.95rem, 1.6vw, 1.15rem); line-height: 1.6; max-width: 30rem; text-shadow: 0 2px 18px rgba(0,0,0,.8); }
-    .cap.center { left: 1.25rem; right: 1.25rem; max-width: none; text-align: center; bottom: 42vh; }
-    .cap.center h3 { font-size: clamp(2.6rem, 9vw, 7rem); }
-    .intro-hint { position: absolute; z-index: 2; left: 50%; bottom: 1.6rem; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: .55rem;
-      font-family: 'JetBrains Mono', monospace; font-size: .68rem; letter-spacing: .24em; text-transform: uppercase; color: #9aa3b8; transition: opacity .5s ease; }
-    .intro-hint i { width: 22px; height: 34px; border: 1.5px solid rgba(255,255,255,.4); border-radius: 12px; position: relative; display: block; }
-    .intro-hint i::after { content: ""; position: absolute; left: 50%; top: 6px; width: 3px; height: 7px; margin-left: -1.5px; border-radius: 2px; background: #3d7bff; animation: wheel 1.6s ease-in-out infinite; }
-    @keyframes wheel { 0% { transform: translateY(0); opacity: 1; } 70% { transform: translateY(11px); opacity: 0; } 100% { opacity: 0; } }
-    .intro-skip { position: absolute; z-index: 3; top: 1.25rem; right: clamp(1.25rem, 4vw, 2.5rem); font-family: 'JetBrains Mono', monospace; font-size: .72rem; letter-spacing: .08em;
-      color: #d7dbe6; padding: .5rem .95rem; border-radius: 9999px; border: 1px solid rgba(255,255,255,.16); background: rgba(8,8,11,.45); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); transition: border-color .2s ease, background .2s ease; }
-    .intro-skip:hover { border-color: rgba(61,123,255,.7); background: rgba(61,123,255,.16); }
-    .intro-brand { position: absolute; z-index: 3; top: 1.6rem; left: clamp(1.25rem, 4vw, 2.5rem); font-family: 'JetBrains Mono', monospace; font-size: .85rem; font-weight: 600; color: #f4f4f5; }
-
-    header { transition: transform .5s cubic-bezier(.22,1,.36,1), opacity .4s ease; }
-    .intro-on:not(.no-intro) header { transform: translateY(-100%); opacity: 0; pointer-events: none; }
-
-    /* the portfolio flies out of the screen: --e goes 0 → 1 as the hero enters the viewport */
-    #hero { perspective: 1400px; }
-    #hero > * { opacity: var(--e, 1); transform-origin: 50% 30%;
-      transform: translate3d(0, calc((1 - var(--e, 1)) * 60px), calc((1 - var(--e, 1)) * -520px)) rotateX(calc((1 - var(--e, 1)) * 26deg)); will-change: transform, opacity; }
-    #hero h1 { font-size: clamp(3rem, 8.4vw, 5.6rem); line-height: .98; letter-spacing: -.04em; padding-bottom: .08em;
-      background: linear-gradient(100deg, #ffffff 20%, #a9c4ff 62%, #3d7bff 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
-
-    /* depth for everything below: 3D reveal + pointer tilt + glare */
-    .js .reveal { opacity: 0; transform: perspective(1100px) translateY(46px) rotateX(16deg) scale(.96); transform-origin: 50% 100%; }
-    .js .reveal.in { opacity: 1; transform: none; transition: opacity .8s ease, transform .9s cubic-bezier(.22,1,.36,1); }
-    .card-hover { position: relative; transform-style: preserve-3d; }
-    .card-hover::before { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .3s ease; z-index: 2;
-      background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(120,185,255,.14), transparent 60%); }
-    .card-hover:hover::before { opacity: 1; }
-    .js .card-hover.tilting.tilting { transition: border-color .35s ease, background .35s ease, transform .12s ease-out; box-shadow: 0 30px 60px -30px rgba(61,123,255,.35); }
-    @media (prefers-reduced-motion: reduce) {
-      .js .reveal { opacity: 1 !important; transform: none !important; }
-      #hero > * { opacity: 1; transform: none; }
-      #intro { display: none; }
-    }
-
-    /* isa × agents: cinematic hands card, graded to the site's black + navy */
-    .hs-card { position: relative; overflow: hidden; min-height: clamp(560px, 72vw, 720px); border: 1px solid rgba(90,140,255,.16); background: #04060c; isolation: isolate; }
-    /* robot finger meets human finger (Pexels, cottonbro studio). Landscape clip placed so the contact point sits under the
-       copy; the light studio backdrop is graded down to the card's black + navy and melts into it at the edges. */
-    .hs-video { position: absolute; top: 36%; left: 50%; height: 100%; width: auto; max-width: none; aspect-ratio: 1366 / 720; object-fit: cover; transform: translateX(-47%); z-index: -3;
-      filter: grayscale(1) sepia(1) hue-rotate(186deg) saturate(3.2) brightness(.52) contrast(1.5);
-      -webkit-mask-image: radial-gradient(50% 41% at 47% 42%, #000 40%, transparent 100%); mask-image: radial-gradient(50% 41% at 47% 42%, #000 40%, transparent 100%); }
-    @media (max-width: 640px) { .hs-video { height: 78%; top: 44%; } .hs-spark { top: calc(44% + 78% * .42); } }
-    .hs-spark { position: absolute; left: 50%; top: calc(36% + 42%); width: 150px; height: 150px; margin: -75px 0 0 -75px; z-index: -1; pointer-events: none; border-radius: 50%; opacity: 0; transform: scale(.4);
-      background: radial-gradient(closest-side, rgba(220,232,255,.85), rgba(61,123,255,.35) 40%, transparent 72%); mix-blend-mode: screen; }
-    .hs-card.touched .hs-spark { animation: hsSpark 1.8s cubic-bezier(.2,.7,.2,1) forwards; }
-    @keyframes hsSpark { 0% { opacity: 0; transform: scale(.3); } 18% { opacity: 1; transform: scale(1); } 100% { opacity: .38; transform: scale(1.25); } }
-    .hs-smoke { position: absolute; inset: -20%; z-index: -2; opacity: .6; pointer-events: none; }
-    .hs-smoke i { position: absolute; border-radius: 50%; will-change: transform; background: radial-gradient(closest-side, rgba(40,100,255,.34), rgba(20,50,140,.12) 60%, transparent); animation: hsDrift 26s ease-in-out infinite alternate; }
-    .hs-smoke i:nth-child(1) { left: 2%; top: 30%; width: 46%; height: 60%; }
-    .hs-smoke i:nth-child(2) { right: 0; top: 22%; width: 44%; height: 66%; animation-duration: 34s; animation-direction: alternate-reverse; background: radial-gradient(closest-side, rgba(60,90,180,.34), rgba(30,45,90,.12) 60%, transparent); }
-    .hs-smoke i:nth-child(3) { left: 30%; top: 0; width: 40%; height: 46%; animation-duration: 40s; opacity: .7; }
-    @keyframes hsDrift { from { transform: translate3d(-5%, 3%, 0) scale(1); } to { transform: translate3d(6%, -4%, 0) scale(1.18); } }
-    .hs-shade { position: absolute; inset: 0; z-index: -1; pointer-events: none;
-      background: linear-gradient(180deg, rgba(4,6,12,.7) 0%, transparent 38%, transparent 82%, rgba(4,6,12,.85) 100%); }
-    .hs-top { display: flex; align-items: center; justify-content: space-between; padding: 1.4rem 1.6rem 0; font-family: 'JetBrains Mono', monospace; font-size: .72rem; letter-spacing: .3em; text-transform: uppercase; color: #e6ebf5; }
-    .hs-pill { letter-spacing: .08em; text-transform: none; color: #c9d3e6; padding: .5rem 1.1rem; border-radius: 9999px; border: 1px solid rgba(255,255,255,.1); background: rgba(6,9,18,.55); }
-    @media (max-width: 560px) { .hs-pill { display: none; } }
-    .hs-copy { text-align: center; max-width: 44rem; margin: 0 auto; padding: clamp(1.4rem, 3.4vw, 2.4rem) 1.5rem 0; }
-    .hs-copy h3 { font-family: 'JetBrains Mono', monospace; font-weight: 400; letter-spacing: -.01em; line-height: 1.25; color: #f4f7ff; font-size: clamp(1.45rem, 4.2vw, 2.9rem); text-shadow: 0 2px 30px rgba(0,0,0,.6); }
-    .hs-copy p { margin: 1.1rem auto 0; max-width: 31rem; font-size: .9rem; line-height: 1.65; color: #cdd6e8; text-shadow: 0 1px 14px rgba(0,0,0,.8); }
-    .hs-btn { display: inline-block; margin-top: 1.6rem; padding: .8rem 1.7rem; border-radius: 9999px; background: #fff; color: #0b0d14; font-size: .88rem; font-weight: 600; transition: transform .2s ease, box-shadow .2s ease; box-shadow: 0 10px 40px -10px rgba(61,123,255,.55); }
-    .hs-btn:hover { transform: translateY(-2px); box-shadow: 0 16px 50px -10px rgba(61,123,255,.75); }
-    .hs-foot { position: absolute; left: 0; right: 0; bottom: 1.1rem; text-align: center; font-size: .72rem; color: #8f9bb5; }
-    @media (prefers-reduced-motion: reduce) { .hs-smoke i { animation: none; } }
-
     /* ══ unified palette: graphite + cream + amber (matches the cinematic hands footage) ══
        overrides the accent colours compiled into tailwind.css */
     .text-accent, .group:hover .group-hover\:text-accent { color: #3d7bff; }
@@ -344,47 +252,12 @@
     .chip { color: #b9c0cf; border-color: rgba(170,195,255,.09); }
     .hairline { border-color: rgba(170,195,255,.07); }
   </style>
+  <link rel="stylesheet" href="light.css?v=1" />
   <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }</script>
 </head>
 <body class="font-sans antialiased">
-  <script>document.documentElement.classList.remove('dark'); document.documentElement.classList.add('dark','js'); if (scrollY < innerHeight && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('intro-on');</script>
-  <canvas id="world" aria-hidden="true"></canvas>
-  <div class="aurora"></div>
-  <div id="scrim" aria-hidden="true"></div>
-  <div id="flash" aria-hidden="true"></div>
-  <div id="progress" aria-hidden="true"></div>
-
-  <!-- INTRO: scroll-driven 3D scene (intro-3d.js). The kid sits down, codes, and the camera dives into the monitor. -->
-  <section id="intro" aria-label="Animated introduction">
-    <div class="intro-stage">
-      <span class="intro-brand">isa<span class="text-accent">.</span></span>
-      <a href="#top" class="intro-skip">Skip intro &rarr;</a>
-
-      <div class="cap" data-from="0" data-to="0.13">
-        <p class="num">// Portfolio.swift &mdash; booting</p>
-        <p class="name">İsa Anıl Koca</p>
-        <p class="sub">iOS &amp; Mobile Developer. Scroll, and step into the machine.</p>
-      </div>
-      <div class="cap" data-from="0.17" data-to="0.33">
-        <p class="num">01 &mdash; The blank file</p>
-        <h3>Every app starts at a desk like this.</h3>
-        <p class="sub">Swift, SwiftUI and Kotlin &mdash; native on both platforms, typed late into the night.</p>
-      </div>
-      <div class="cap" data-from="0.37" data-to="0.54">
-        <p class="num">02 &mdash; The build</p>
-        <h3>Architecture before pixels.</h3>
-        <p class="sub">MVVM, VIPER, RxSwift &mdash; and a swarm of AI agents: Claude Code, Codex, Antigravity and OpenCode.</p>
-      </div>
-      <div class="cap center" data-from="0.66" data-to="0.8">
-        <h3>Step inside.</h3>
-      </div>
-
-      <div class="intro-hint"><i></i>Scroll</div>
-    </div>
-  </section>
-
   <!-- NAV -->
-  <header class="fixed top-0 inset-x-0 z-50 border-b hairline bg-[#05070d]/90">
+  <header class="fixed top-0 inset-x-0 z-50 border-b hairline bg-white">
     <div class="mx-auto max-w-5xl px-5 sm:px-8 h-16 flex items-center justify-between">
       <a href="#top" class="font-mono text-sm font-semibold tracking-tight text-zinc-100">
         isa<span class="text-accent">.</span>
@@ -404,7 +277,7 @@
         <i data-lucide="menu" class="w-6 h-6"></i>
       </button>
     </div>
-    <div id="mobileMenu" class="hidden md:hidden border-t hairline bg-[#05070d]/95">
+    <div id="mobileMenu" class="hidden md:hidden border-t hairline bg-white">
       <nav class="mx-auto max-w-5xl px-5 py-4 flex flex-col gap-4 text-sm text-zinc-400">
         <a href="#experience" class="mobile-link">Experience</a>
         <a href="#projects" class="mobile-link">Projects</a>
@@ -421,19 +294,15 @@
 
     <!-- HERO -->
     <section id="hero" class="pt-32 sm:pt-40 pb-20 sm:pb-28">
-      <p class="eyebrow mb-6">// iOS &amp; Mobile Application Developer</p>
-      <div class="grid lg:grid-cols-[1.15fr_0.85fr] gap-12 lg:gap-10 items-start">
+      <p class="eyebrow mb-6">iOS &amp; Android Developer</p>
+      <div>
         <div>
           <h1 class="text-[2.7rem] leading-[1.05] sm:text-6xl font-extrabold tracking-tight text-zinc-50">
             İsa Anıl Koca
           </h1>
           <p class="mt-6 text-lg sm:text-xl text-zinc-400 leading-relaxed max-w-xl">
-            Computer Engineer and iOS developer. I build native iOS and Android apps in
-            <span class="text-zinc-200">Swift, SwiftUI and Kotlin</span> &mdash; across
-            <span class="text-zinc-200">MVVM, VIPER and RxSwift</span> architectures,
-            <span class="text-zinc-200">SpriteKit</span> games and Core ML &mdash; with a
-            <span class="text-zinc-200">multi-agent workflow</span>: Claude Code, Codex (ChatGPT), Antigravity and OpenCode,
-            as a swarm or one at a time.
+            Computer Engineer building native iOS and Android apps in Swift, SwiftUI and Kotlin,
+            with .NET and SQL Server on the backend.
           </p>
 
           <div class="mt-7 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-zinc-500 font-mono">
@@ -448,85 +317,71 @@
             <a href="https://github.com/isaanilkoca" target="_blank" rel="noopener" class="inline-flex items-center gap-2 rounded-full border hairline bg-white/[0.03] px-5 py-2.5 text-sm font-medium text-zinc-200 hover:bg-white/[0.06] transition-colors">
               <i data-lucide="github" class="w-4 h-4"></i> GitHub
             </a>
-            <a href="https://www.linkedin.com/in/isa-anıl-koca-5a4b82220" target="_blank" rel="noopener" class="inline-flex items-center gap-2 rounded-full border hairline bg-white/[0.03] px-5 py-2.5 text-sm font-medium text-zinc-200 hover:bg-white/[0.06] transition-colors">
+            <a href="https://www.linkedin.com/in/isaanilkoca" target="_blank" rel="noopener" class="inline-flex items-center gap-2 rounded-full border hairline bg-white/[0.03] px-5 py-2.5 text-sm font-medium text-zinc-200 hover:bg-white/[0.06] transition-colors">
               <i data-lucide="linkedin" class="w-4 h-4"></i> LinkedIn
             </a>
             <a href="https://medium.com/@isaanilk" target="_blank" rel="noopener" class="inline-flex items-center gap-2 rounded-full border hairline bg-white/[0.03] px-5 py-2.5 text-sm font-medium text-zinc-200 hover:bg-white/[0.06] transition-colors">
               <svg viewBox="0 0 24 24" fill="currentColor" class="w-4 h-4" aria-hidden="true"><ellipse cx="6.8" cy="12" rx="6.8" ry="6.9"/><ellipse cx="17.6" cy="12" rx="3.4" ry="6.5"/><ellipse cx="22.3" cy="12" rx="1.3" ry="5.8"/></svg> Medium
             </a>
-            <a href="isaanilkocacv.pdf?v=20261116" target="_blank" rel="noopener" class="inline-flex items-center gap-2 rounded-full border hairline bg-white/[0.03] px-5 py-2.5 text-sm font-medium text-zinc-200 hover:bg-white/[0.06] transition-colors">
-              <i data-lucide="file-text" class="w-4 h-4"></i> CV (PDF)
-            </a>
+          </div>
+          <div id="cv" class="mt-6 flex flex-wrap items-center gap-2 text-sm text-zinc-400">
+            <span class="inline-flex items-center gap-2"><i data-lucide="file-text" class="w-4 h-4 text-accent"></i>CV (PDF):</span>
+            <a href="IsaAnilKoca_CV_EN_fotografli.pdf" target="_blank" rel="noopener" class="chip rounded-full px-3 py-1.5">English, photo</a>
+            <a href="IsaAnilKoca_CV_EN.pdf" target="_blank" rel="noopener" class="chip rounded-full px-3 py-1.5">English, no photo</a>
+            <a href="IsaAnilKoca_CV_TR_fotografli.pdf" target="_blank" rel="noopener" class="chip rounded-full px-3 py-1.5">Türkçe, fotoğraflı</a>
+            <a href="IsaAnilKoca_CV_TR.pdf" target="_blank" rel="noopener" class="chip rounded-full px-3 py-1.5">Türkçe, fotoğrafsız</a>
           </div>
         </div>
 
-        <div class="card rounded-2xl overflow-hidden shadow-2xl shadow-black/40">
-          <div class="flex items-center gap-2 px-4 py-3 border-b hairline bg-white/[0.02]">
-            <span class="w-3 h-3 rounded-full bg-[#ff5f57]"></span>
-            <span class="w-3 h-3 rounded-full bg-[#febc2e]"></span>
-            <span class="w-3 h-3 rounded-full bg-[#28c840]"></span>
-            <span class="ml-3 font-mono text-xs text-zinc-500">Developer.swift</span>
-          </div>
-          <pre class="swift font-mono text-[12.5px] leading-relaxed p-5 overflow-x-auto text-zinc-300"><code><span class="kw">struct</span> <span class="ty">Developer</span> {
-    <span class="kw">let</span> name     = <span class="st">"İsa Anıl Koca"</span>
-    <span class="kw">let</span> role     = <span class="st">"iOS &amp; Mobile Developer"</span>
-    <span class="kw">let</span> degree   = <span class="st">"BSc Computer Engineering"</span>
-    <span class="kw">let</span> stack    = [<span class="st">"Swift"</span>, <span class="st">"SwiftUI"</span>, <span class="st">"SpriteKit"</span>]
-    <span class="kw">let</span> patterns = [<span class="st">"MVVM"</span>, <span class="st">"VIPER"</span>, <span class="st">"RxSwift"</span>, <span class="st">"POP"</span>]
-
-    <span class="kw">func</span> <span class="fn">build</span>() <span class="kw">async throws</span> -&gt; <span class="ty">App</span> {
-        <span class="cm">// native, both platforms</span>
-        <span class="kw">try await</span> <span class="fn">ship</span>(iOS, android)
-    }
-}</code></pre>
-        </div>
       </div>
     </section>
 
     <!-- EXPERIENCE -->
     <section id="experience" class="py-20 sm:py-28 border-t hairline scroll-mt-20">
       <div class="reveal">
-        <p class="eyebrow mb-3">01 — Experience</p>
+        
         <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-zinc-50">Work Experience</h2>
       </div>
 
       <div class="mt-12 pl-8 border-l hairline space-y-12">
-        <article class="relative timeline-dot reveal">
+        <article class="relative timeline-dot">
           <div class="flex flex-wrap items-baseline justify-between gap-2">
             <h3 class="text-xl font-semibold text-zinc-100">Software Developer Intern</h3>
-            <span class="font-mono text-xs text-zinc-500">Jan 2026 — Feb 2026</span>
+            <span class="text-sm text-zinc-500">Jul 2024 – Nov 2024 (4 months)</span>
+          </div>
+          <p class="mt-1 text-accentSoft font-medium">Nabusoft Digital Solutions · Levent, İstanbul</p>
+          <ul class="mt-4 space-y-2 text-sm sm:text-[15px] text-zinc-400 leading-relaxed">
+            <li class="flex gap-3"><i data-lucide="chevron-right" class="w-4 h-4 mt-0.5 shrink-0 text-accent"></i><span><span class="text-zinc-200 font-medium">My team lead extended my internship</span>; I stayed <span class="text-zinc-200 font-medium">2 more months as a volunteer</span>.</span></li>
+            <li class="flex gap-3"><i data-lucide="chevron-right" class="w-4 h-4 mt-0.5 shrink-0 text-accent"></i><span>Nabusoft works as a consultancy: my team lead gave me client work as small tasks, such as <span class="text-zinc-200 font-medium">search and filtering</span> and <span class="text-zinc-200 font-medium">add-vehicle forms</span>.</span></li>
+            <li class="flex gap-3"><i data-lucide="chevron-right" class="w-4 h-4 mt-0.5 shrink-0 text-accent"></i><span>Contributed to <span class="text-zinc-200 font-medium">Shell’s fleet fueling system</span>, which recognizes company vehicles by license plate: designed the sign-in and sign-up screens (UI/UX, iOS and Android). The system is in active use.</span></li>
+            <li class="flex gap-3"><i data-lucide="chevron-right" class="w-4 h-4 mt-0.5 shrink-0 text-accent"></i><span>Developed and tested mobile apps on iOS and Android, applying object-oriented design.</span></li>
+            <li class="flex gap-3"><i data-lucide="chevron-right" class="w-4 h-4 mt-0.5 shrink-0 text-accent"></i><span>Finished with a <span class="text-zinc-200 font-medium">reference letter from company owner Cengiz Bayram</span>.</span></li>
+          </ul>
+          <div class="mt-4 flex flex-wrap gap-2">
+            <span class="chip rounded-md px-2 py-1">iOS</span>
+            <span class="chip rounded-md px-2 py-1">Android</span>
+            <span class="chip rounded-md px-2 py-1">Java</span>
+            <span class="chip rounded-md px-2 py-1">UI/UX</span>
+            <span class="chip rounded-md px-2 py-1">OOP</span>
+          </div>
+        </article>
+
+        <article class="relative timeline-dot">
+          <div class="flex flex-wrap items-baseline justify-between gap-2">
+            <h3 class="text-xl font-semibold text-zinc-100">Software Developer Intern</h3>
+            <span class="text-sm text-zinc-500">Jan 2026 – Feb 2026</span>
           </div>
           <p class="mt-1 text-accentSoft font-medium">Software Persona · Ataşehir, İstanbul</p>
           <ul class="mt-4 space-y-2 text-sm sm:text-[15px] text-zinc-400 leading-relaxed">
-            <li class="flex gap-3"><i data-lucide="chevron-right" class="w-4 h-4 mt-0.5 shrink-0 text-accent"></i>Completed an intensive mobile development program covering UI/UX design (Figma), JavaScript and SQL.</li>
-            <li class="flex gap-3"><i data-lucide="chevron-right" class="w-4 h-4 mt-0.5 shrink-0 text-accent"></i>Built Android and iOS applications in a structured workflow; integrated AI-assisted tooling to accelerate prototyping.</li>
-            <li class="flex gap-3"><i data-lucide="chevron-right" class="w-4 h-4 mt-0.5 shrink-0 text-accent"></i><span>Awarded an <span class="text-zinc-200">Internship Success Certificate</span> and an official reference letter for excellence in project delivery and technical adaptation.</span></li>
+            <li class="flex gap-3"><i data-lucide="chevron-right" class="w-4 h-4 mt-0.5 shrink-0 text-accent"></i><span>Built a <span class="text-zinc-200 font-medium">full-stack project</span> end to end with my team lead: web (JavaScript), mobile (Android/iOS), backend and SQL database, with UI design in Figma.</span></li>
+            <li class="flex gap-3"><i data-lucide="chevron-right" class="w-4 h-4 mt-0.5 shrink-0 text-accent"></i><span>Finished with a <span class="text-zinc-200 font-medium">reference letter</span> and a success certificate.</span></li>
           </ul>
           <div class="mt-4 flex flex-wrap gap-2">
-            <span class="chip rounded-md px-2 py-1">Figma</span>
             <span class="chip rounded-md px-2 py-1">JavaScript</span>
             <span class="chip rounded-md px-2 py-1">SQL</span>
             <span class="chip rounded-md px-2 py-1">Android</span>
             <span class="chip rounded-md px-2 py-1">iOS</span>
-          </div>
-        </article>
-
-        <article class="relative timeline-dot reveal">
-          <div class="flex flex-wrap items-baseline justify-between gap-2">
-            <h3 class="text-xl font-semibold text-zinc-100">Software Developer Intern</h3>
-            <span class="font-mono text-xs text-zinc-500">Jul 2024 — Aug 2024</span>
-          </div>
-          <p class="mt-1 text-accentSoft font-medium">Nabusoft Digital Solutions · Levent, İstanbul</p>
-          <ul class="mt-4 space-y-2 text-sm sm:text-[15px] text-zinc-400 leading-relaxed">
-            <li class="flex gap-3"><i data-lucide="chevron-right" class="w-4 h-4 mt-0.5 shrink-0 text-accent"></i>Developed and tested Android mobile applications and games; presented final products to technical leads.</li>
-            <li class="flex gap-3"><i data-lucide="chevron-right" class="w-4 h-4 mt-0.5 shrink-0 text-accent"></i>Leveraged AI tools (ChatGPT, Gemini) to improve efficiency in code generation, debugging and documentation.</li>
-            <li class="flex gap-3"><i data-lucide="chevron-right" class="w-4 h-4 mt-0.5 shrink-0 text-accent"></i><span>Received an official <span class="text-zinc-200">Internship Completion &amp; Success Certificate</span> after successful project evaluation.</span></li>
-          </ul>
-          <div class="mt-4 flex flex-wrap gap-2">
-            <span class="chip rounded-md px-2 py-1">Android</span>
-            <span class="chip rounded-md px-2 py-1">Java</span>
-            <span class="chip rounded-md px-2 py-1">Mobile Games</span>
-            <span class="chip rounded-md px-2 py-1">AI-Assisted Dev</span>
+            <span class="chip rounded-md px-2 py-1">Figma</span>
           </div>
         </article>
       </div>
@@ -535,7 +390,7 @@
     <!-- PROJECTS -->
     <section id="projects" class="py-20 sm:py-28 border-t hairline scroll-mt-20">
       <div class="reveal">
-        <p class="eyebrow mb-3">02 — Projects</p>
+        
         <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-zinc-50">Projects</h2>
         <p class="mt-4 text-zinc-500 max-w-xl text-sm sm:text-base">
           35 public repositories on GitHub &mdash; mostly native iOS and Android apps built as
@@ -839,7 +694,7 @@
             </div>
             <h4 class="mt-4 text-lg font-semibold text-zinc-100">Survivor Bird &amp; Catch Kenny</h4>
             <p class="mt-2 text-sm text-zinc-400 leading-relaxed">
-              Two arcade games shipped as separate native builds &mdash; <span class="text-zinc-300">SpriteKit on iOS</span>, LibGDX on Android &mdash; with physics engines and collision detection tuned per platform. "Catch Kenny" is a timed reflex game built on each platform's native animation layer. Developed and presented during the Nabusoft internship.
+              Two arcade games shipped as separate native builds &mdash; <span class="text-zinc-300">SpriteKit on iOS</span>, LibGDX on Android &mdash; with physics engines and collision detection tuned per platform. "Catch Kenny" is a timed reflex game built on each platform's native animation layer.
             </p>
             <div class="mt-4 flex flex-wrap gap-2">
               <span class="chip rounded-md px-2 py-1">SpriteKit</span>
@@ -893,15 +748,13 @@
             <p class="mt-2 text-sm text-zinc-400 leading-relaxed">
               The site you're on right now. It's my personal portfolio &mdash; experience, projects, certifications and
               CV in one place &mdash; and it's live on GitHub Pages and updated continuously. Every change, from the
-              first layout to new certificates, CV revisions and the Matrix code-rain background, is made by directing
+              first layout to new certificates and CV revisions, is made by directing
               Claude as an agent through the <span class="text-zinc-300">Claude Code CLI</span>: I describe what I want,
-              the agent edits the code, profiles and fixes issues (like replacing GPU-heavy backdrop blurs to keep the
-              animation smooth), then commits and deploys it live &mdash; all from the terminal.
+              the agent edits the code, profiles and fixes issues, then commits and deploys it live &mdash; all from the terminal.
             </p>
             <div class="mt-4 flex flex-wrap gap-2">
               <span class="chip rounded-md px-2 py-1">HTML</span>
               <span class="chip rounded-md px-2 py-1">Tailwind CSS</span>
-              <span class="chip rounded-md px-2 py-1">Canvas animation</span>
               <span class="chip rounded-md px-2 py-1">GitHub Pages</span>
               <span class="chip rounded-md px-2 py-1">Claude Code CLI</span>
               <span class="chip rounded-md px-2 py-1">Continuously deployed</span>
@@ -1127,26 +980,11 @@
     <!-- SKILLS -->
     <section id="skills" class="py-20 sm:py-28 border-t hairline scroll-mt-20">
       <div class="reveal">
-        <p class="eyebrow mb-3">03 — Skills</p>
+        
         <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-zinc-50">Technical Skills</h2>
       </div>
 
-      <!-- isa × Claude: real footage of two hands reaching (Pexels, Anna Shvets), graded gold -->
-      <div class="hs-card rounded-2xl mt-12 reveal" id="pair">
-        <video class="hs-video" data-src="handshake.mp4?v=3" muted playsinline preload="none" aria-hidden="true"></video>
-        <div class="hs-spark" aria-hidden="true"></div>
-        <div class="hs-smoke" aria-hidden="true"><i></i><i></i><i></i></div>
-        <div class="hs-shade" aria-hidden="true"></div>
-        <div class="hs-top"><span>isa</span><span class="hs-pill">Claude Code &middot; Codex &middot; Antigravity &middot; OpenCode</span><span>Agents</span></div>
-        <div class="hs-copy">
-          <h3>One Developer, A Swarm of Agents<br>&ndash; Built Together</h3>
-          <p>I plan, review and decide. Claude Code, Codex (ChatGPT), Antigravity and OpenCode build beside me &mdash; sometimes as a swarm working in parallel, sometimes one agent at a time &mdash; and each one splits its work across its own sub-agents.</p>
-          <a href="#agentic" class="hs-btn">See How We Work</a>
-        </div>
-        <p class="hs-foot">Swarm mode &nbsp;&middot;&nbsp; single agent &nbsp;&middot;&nbsp; sub-agents</p>
-      </div>
-
-      <div class="mt-4 grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+      <div class="mt-12 grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
         <div class="card rounded-2xl p-6 reveal">
           <div class="flex items-center gap-2.5 text-zinc-200">
             <i data-lucide="code-2" class="w-4 h-4 text-accent"></i>
@@ -1327,7 +1165,7 @@
     <!-- EDUCATION -->
     <section id="education" class="py-20 sm:py-28 border-t hairline scroll-mt-20">
       <div class="reveal">
-        <p class="eyebrow mb-3">04 — Education</p>
+        
         <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-zinc-50">Education</h2>
       </div>
 
@@ -1355,18 +1193,6 @@
             <div class="mt-0.5 text-[11px] text-zinc-500 font-mono">ECTS credits completed</div>
           </div>
         </div>
-
-        <div class="mt-6 flex flex-wrap gap-3">
-          <a href="isamezuniyet.pdf" target="_blank" rel="noopener" class="inline-flex items-center gap-2 rounded-full border hairline bg-white/[0.03] px-4 py-2 text-sm font-medium text-zinc-200 hover:bg-white/[0.06] transition-colors">
-            <i data-lucide="award" class="w-4 h-4 text-accent"></i> Graduation Certificate (PDF)
-          </a>
-          <a href="isatranskript.pdf" target="_blank" rel="noopener" class="inline-flex items-center gap-2 rounded-full border hairline bg-white/[0.03] px-4 py-2 text-sm font-medium text-zinc-200 hover:bg-white/[0.06] transition-colors">
-            <i data-lucide="file-text" class="w-4 h-4 text-accent"></i> Official Transcript (PDF)
-          </a>
-        </div>
-        <p class="mt-4 text-[11px] text-zinc-600 font-mono">
-          Diploma No 26.05.0098 · verified via CoHE (YÖK) graduation record
-        </p>
       </div>
     </section>
 
@@ -1374,11 +1200,31 @@
     <!-- CERTIFICATIONS -->
     <section id="certifications" class="py-20 sm:py-28 border-t hairline scroll-mt-20">
       <div class="reveal">
-        <p class="eyebrow mb-3">05 — Certifications</p>
+        
         <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-zinc-50">Certifications &amp; Credentials</h2>
       </div>
 
       <div class="mt-12 grid sm:grid-cols-2 gap-4">
+        <a href="cert-garanti-bbva-beyond-chatgpt.pdf" target="_blank" rel="noopener" class="card card-hover rounded-2xl p-6 block group">
+          <div class="flex items-start justify-between gap-3">
+            <h3 class="font-semibold text-zinc-100 leading-snug">Beyond ChatGPT: Truly Understanding AI</h3>
+            <i data-lucide="badge-check" class="w-5 h-5 shrink-0 text-accent"></i>
+          </div>
+          <p class="mt-2 text-sm text-zinc-400">Garanti BBVA Genç · Yeni Nesil Kariyer Okulu, AI Series</p>
+          <p class="mt-3 text-xs text-zinc-500">16 Dec 2026 · Certificate of participation</p>
+          <p class="mt-3 inline-flex items-center gap-1.5 text-xs text-zinc-500 group-hover:text-accent transition-colors"><i data-lucide="external-link" class="w-3.5 h-3.5"></i> View certificate</p>
+        </a>
+
+        <a href="cert-garanti-bbva-generative-ai-content.pdf" target="_blank" rel="noopener" class="card card-hover rounded-2xl p-6 block group">
+          <div class="flex items-start justify-between gap-3">
+            <h3 class="font-semibold text-zinc-100 leading-snug">Next-Generation Content Creation with Generative AI</h3>
+            <i data-lucide="badge-check" class="w-5 h-5 shrink-0 text-accent"></i>
+          </div>
+          <p class="mt-2 text-sm text-zinc-400">Garanti BBVA Genç · Yeni Nesil Kariyer Okulu, AI Series</p>
+          <p class="mt-3 text-xs text-zinc-500">16 Dec 2026 · Certificate of participation</p>
+          <p class="mt-3 inline-flex items-center gap-1.5 text-xs text-zinc-500 group-hover:text-accent transition-colors"><i data-lucide="external-link" class="w-3.5 h-3.5"></i> View certificate</p>
+        </a>
+
         <a href="cert-udemy-ios-swift.pdf" target="_blank" rel="noopener" class="card card-hover rounded-2xl p-6 reveal block group">
           <div class="flex items-start justify-between gap-3">
             <h3 class="font-semibold text-zinc-100 leading-snug">iOS 26 &amp; Swift 6: Beginner to Advanced Mobile Apps</h3>
@@ -1443,16 +1289,14 @@
           <p class="mt-3 inline-flex items-center gap-1.5 text-xs text-zinc-500 group-hover:text-accent transition-colors"><i data-lucide="external-link" class="w-3.5 h-3.5"></i> View certificate</p>
         </a>
 
-        <a href="cert-kosgeb-entrepreneurship.pdf" target="_blank" rel="noopener" class="card card-hover rounded-2xl p-6 reveal block group">
+        <article class="card rounded-2xl p-6">
           <div class="flex items-start justify-between gap-3">
             <h3 class="font-semibold text-zinc-100 leading-snug">KOSGEB Entrepreneurship Training</h3>
             <i data-lucide="badge-check" class="w-5 h-5 shrink-0 text-accent"></i>
           </div>
           <p class="mt-2 text-sm text-zinc-400">Republic of Türkiye · KOSGEB · Traditional Entrepreneurship</p>
           <p class="mt-3 font-mono text-xs text-zinc-500">Completed: 19 Jun 2025</p>
-          <p class="mt-1 font-mono text-[11px] text-zinc-600">Verification: KSB01UGE0113774139</p>
-          <p class="mt-3 inline-flex items-center gap-1.5 text-xs text-zinc-500 group-hover:text-accent transition-colors"><i data-lucide="external-link" class="w-3.5 h-3.5"></i> View certificate</p>
-        </a>
+        </article>
 
         <article class="card rounded-2xl p-6 reveal">
           <div class="flex items-start justify-between gap-3">
@@ -1460,7 +1304,7 @@
             <i data-lucide="badge-check" class="w-5 h-5 shrink-0 text-accent"></i>
           </div>
           <p class="mt-2 text-sm text-zinc-400">Nabusoft Digital Solutions</p>
-          <p class="mt-3 text-xs text-zinc-500 leading-relaxed">Official certificate awarded after successful evaluation of Android app and game development projects.</p>
+          <p class="mt-3 text-xs text-zinc-500 leading-relaxed">Official certificate awarded after successful evaluation of mobile app projects.</p>
           <p class="mt-2 font-mono text-xs text-zinc-600">2024 · physical certificate</p>
         </article>
       </div>
@@ -1469,7 +1313,7 @@
     <!-- BLOG -->
     <section id="blog" class="py-20 sm:py-28 border-t hairline scroll-mt-20">
       <div class="reveal">
-        <p class="eyebrow mb-3">06 — Blog</p>
+        
         <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-zinc-50">Writing</h2>
         <p class="mt-4 text-zinc-400 max-w-xl">Notes on iOS development and agentic workflows with Claude, published on Medium. Tap a post to read it here.</p>
       </div>
@@ -1559,7 +1403,7 @@
     <!-- CONTACT -->
     <section id="contact" class="py-20 sm:py-28 border-t hairline scroll-mt-20">
       <div class="card rounded-3xl p-8 sm:p-12 text-center reveal">
-        <p class="eyebrow mb-4">// Get in touch</p>
+        <p class="eyebrow mb-4">Get in touch</p>
         <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-zinc-50">Let's build something</h2>
         <p class="mt-4 text-zinc-400 max-w-md mx-auto">
           I'm available for iOS and mobile development roles. If you have a project in mind &mdash; or just want to say hi &mdash; get in touch.
@@ -1574,7 +1418,7 @@
         </div>
         <div class="mt-6 flex justify-center gap-5 text-zinc-500">
           <a href="https://github.com/isaanilkoca" target="_blank" rel="noopener" class="hover:text-zinc-200 transition-colors" aria-label="GitHub"><i data-lucide="github" class="w-5 h-5"></i></a>
-          <a href="https://www.linkedin.com/in/isa-anıl-koca-5a4b82220" target="_blank" rel="noopener" class="hover:text-zinc-200 transition-colors" aria-label="LinkedIn"><i data-lucide="linkedin" class="w-5 h-5"></i></a>
+          <a href="https://www.linkedin.com/in/isaanilkoca" target="_blank" rel="noopener" class="hover:text-zinc-200 transition-colors" aria-label="LinkedIn"><i data-lucide="linkedin" class="w-5 h-5"></i></a>
           <a href="https://medium.com/@isaanilk" target="_blank" rel="noopener" class="hover:text-zinc-200 transition-colors" aria-label="Medium"><svg viewBox="0 0 24 24" fill="currentColor" class="w-5 h-5" aria-hidden="true"><ellipse cx="6.8" cy="12" rx="6.8" ry="6.9"/><ellipse cx="17.6" cy="12" rx="3.4" ry="6.5"/><ellipse cx="22.3" cy="12" rx="1.3" ry="5.8"/></svg></a>
         </div>
       </div>
@@ -1646,55 +1490,7 @@
       seen.observe(truck);
     })();
   </script>
-  <script>
-    // Scroll progress bar + pointer tilt on cards
-    (function () {
-      var bar = document.getElementById('progress'), ticking = false;
-      function upd() { ticking = false; var m = document.documentElement.scrollHeight - innerHeight; bar.style.transform = 'scaleX(' + (m > 0 ? scrollY / m : 0) + ')'; }
-      addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(upd); } }, { passive: true });
-      upd();
-      if (!matchMedia('(hover: hover) and (pointer: fine)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-      document.querySelectorAll('.card-hover').forEach(function (el) {
-        var max = el.offsetWidth > 600 ? 2.5 : 6;
-        el.addEventListener('pointermove', function (e) {
-          var r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
-          el.classList.add('tilting');
-          el.style.setProperty('--mx', (x * 100) + '%'); el.style.setProperty('--my', (y * 100) + '%');
-          el.style.transform = 'perspective(900px) rotateX(' + ((0.5 - y) * max).toFixed(2) + 'deg) rotateY(' + ((x - 0.5) * max).toFixed(2) + 'deg) translateY(-4px)';
-        });
-        el.addEventListener('pointerleave', function () { el.classList.remove('tilting'); el.style.transform = ''; });
-      });
-    })();
-  </script>
-  <script type="module">
-    // 3D world. If WebGL or the CDN is unavailable, drop the intro and show the portfolio directly.
-    import('./intro-3d.js?v=20261117b').catch(function (err) { console.warn('3D world unavailable:', err); document.documentElement.classList.add('no-intro'); });
-  </script>
-  <script type="module" src="yukum-truck.js?v=4"></script>
+  <script type="module" src="yukum-truck.js?v=5"></script>
   <script src="precious-chase.js?v=1"></script>
-  <script>
-    // Robot × human fingertips: the clip plays once when the card comes into view; the fingertips meet on camera,
-    // a warm spark lights at the contact, and it holds on the last frame. Leaving and re-entering replays it.
-    (function () {
-      var card = document.getElementById('pair'), v = card && card.querySelector('.hs-video');
-      if (!v) return;
-      var CONTACT = 2.4, shown = false;                    // clip second at which the fingertips touch
-      var fetchClip = function () { if (!v.src) { v.preload = 'auto'; v.src = v.dataset.src; } };   // 1.7 MB: only when near
-      var touch = function () { card.classList.add('touched'); };
-      v.addEventListener('timeupdate', function () { if (v.currentTime >= CONTACT) touch(); });
-      v.addEventListener('ended', touch);
-      if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) {   // still frame, touching
-        fetchClip();
-        v.addEventListener('loadedmetadata', function () { try { v.currentTime = v.duration - 0.05; } catch (e) {} touch(); }); return;
-      }
-      new IntersectionObserver(function (es) {
-        es.forEach(function (e) {
-          if (e.isIntersecting && !shown) { shown = true; fetchClip(); card.classList.remove('touched'); try { v.currentTime = 0; } catch (err) {} v.playbackRate = 0.8; v.play().catch(function () {}); }
-          else if (!e.isIntersecting && shown) { shown = false; v.pause(); }
-        });
-      }, { threshold: 0.45 }).observe(v);
-      new IntersectionObserver(function (es, o) { if (es[0].isIntersecting) { fetchClip(); o.disconnect(); } }, { rootMargin: '120% 0px' }).observe(v);
-    })();
-  </script>
 </body>
 </html>
