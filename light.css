@@ -1,0 +1,83 @@
+/* Light theme shared by index.html, yukum.html and precious-chase.html. Loaded last, so it overrides the older dark styles. */
+:root { color-scheme: light; }
+body { background: #fff; color: #202124; font-family: Inter, Roboto, Arial, sans-serif; }
+#matrix, .aurora { display: none; }
+::selection { background: #d2e3fc; color: #202124; }
+a:focus-visible, button:focus-visible, summary:focus-visible { outline-color: #1a73e8; }
+
+/* text */
+.text-zinc-50, .text-zinc-100, .text-zinc-200, .hover\:text-zinc-100:hover, .hover\:text-zinc-200:hover { color: #202124; }
+.text-zinc-300 { color: #3c4043; }
+.text-zinc-400, .text-zinc-500, .text-zinc-600 { color: #5f6368; }
+.text-accent, .text-accentSoft, .hover\:text-accentSoft:hover, .group:hover .group-hover\:text-accent { color: #1a73e8; }
+.text-emerald-300 { color: #137333; }
+.eyebrow { font-family: inherit; font-size: .8rem; font-weight: 600; letter-spacing: 0; text-transform: none; color: #5f6368; }
+
+/* surfaces */
+.hairline, .border-accent\/15, .border-accent\/20, .border-accent\/40 { border-color: #e8eaed; }
+.bg-white\/\[0\.02\], .bg-white\/\[0\.03\], .bg-accent\/\[0\.03\] { background-color: #fff; }
+.bg-white\/\[0\.04\], .bg-white\/\[0\.05\], .bg-accent\/10 { background-color: #f1f3f4; }
+.hover\:bg-white\/\[0\.06\]:hover, .hover\:bg-accent\/20:hover { background-color: #f1f3f4; }
+.bg-white\/10 { background-color: #dadce0; }
+.bg-\[\#0b0b0f\] { background-color: #fff; }
+.bg-accent { background-color: #1a73e8; color: #fff !important; }
+.hover\:bg-accentSoft:hover { background-color: #1765cc; }
+header, #mobileMenu { background-color: #fff !important; }
+.card, .card-hover:hover { background: #fff; border-color: #dadce0; box-shadow: none; }
+.card-hover, .card-hover:hover { transform: none; }
+.card-hover { transition: border-color .15s ease, box-shadow .15s ease; }
+.card-hover:hover { border-color: #c6c9ce; box-shadow: 0 1px 3px rgba(60,64,67,.18); }
+.card-hover::before { display: none; }
+.chip { font-family: inherit; color: #3c4043; background: #f1f3f4; border-color: transparent; }
+a.chip:hover { color: #1a73e8; border-color: #d2e3fc; background: #e8f0fe; }
+.timeline-dot::before { background: #1a73e8; box-shadow: 0 0 0 4px #e8f0fe; }
+.nav-link:hover, .nav-link.active { color: #1a73e8; text-shadow: none; }
+main section h1, #hero h1 { background: none; color: #202124; -webkit-text-fill-color: currentColor; }
+.js .reveal, .js .reveal.in, .pc-in { opacity: 1; transform: none; transition: none; }
+
+/* blog */
+.post:hover, .post[open] { border-color: #c6c9ce; }
+.post-tabs { background: #f1f3f4; border-color: transparent; }
+.post-tabs button { font-family: inherit; color: #5f6368; }
+.post-tabs button[aria-selected="true"] { background: #fff; color: #1a73e8; box-shadow: 0 1px 2px rgba(60,64,67,.25); }
+.post-note { color: #5f6368; }
+.prose-post { color: #3c4043; } .prose-post h3, .prose-post strong { color: #202124; }
+.prose-post pre { color: #202124; background: #f8f9fa; border-color: #e8eaed; }
+.prose-post blockquote { color: #3c4043; border-color: #1a73e8; }
+.prose-post li::marker { color: #1a73e8; }
+
+/* Yüküm */
+@media (min-width: 900px) { .yk-card::after { background: linear-gradient(90deg, #fff 0%, rgba(255,255,255,.92) 48%, rgba(255,255,255,0) 66%); } }
+.yk-badge { font-family: inherit; letter-spacing: 0; text-transform: none; font-size: .75rem; font-weight: 600; color: #b3470a; background: #fef1e8; border-color: transparent; }
+.yk-stat { background: #f8f9fa; border-color: #e8eaed; } .yk-stat b { color: #202124; } .yk-stat span { color: #5f6368; }
+.yk-btn { color: #1a73e8; border-color: #dadce0; background: #fff; } .yk-btn:hover { background: #f1f6fe; border-color: #d2e3fc; }
+.yk-btn.primary { background: #1a73e8; border-color: #1a73e8; color: #fff; } .yk-btn.primary:hover { background: #1765cc; }
+.yk-credit, .yk-credit a { color: #5f6368; }
+
+/* Precious Chase */
+.pc-ring text { fill: #b7791f; }
+.pc-biome { color: #3c4043; text-shadow: none; }
+.pc-phone { box-shadow: 0 18px 40px rgba(60,64,67,.3); }
+.pc-track::before { background: #dadce0; } .pc-track::after { background: linear-gradient(90deg, #1a73e8, #f9ab00); }
+.pc-track li { color: #5f6368; } .pc-track i { background: #fff; border-color: #dadce0; }
+.pc-track .done { color: #3c4043; } .pc-track .done i { background: #1a73e8; border-color: #1a73e8; } .pc-track .now { color: #a56300; }
+.pc-shots img { border-color: #dadce0; }
+.pc-badges figure, .pc-diary p { color: #5f6368; } .pc-diary b { color: #202124; }
+.pc-diary::before { background: linear-gradient(#1a73e8, #f9ab00 85%, #dadce0); } .pc-diary li::before { background: #fff; }
+
+/* case-study pages */
+.cs-nav, .cs-top, .cs-bar { background: #fff !important; border-color: #e8eaed !important; }
+.cs-lead, .cs-sec > p, .cs-note, .cs-box ul, .cs-ul, .cs-ol, .cs-steps p { color: #5f6368; }
+.cs-lead b, .cs-sec b, .cs-sec h2, .cs-sec h3, .cs-steps b, .cs-table td:first-child { color: #202124; }
+.cs-toc a { font-family: inherit; color: #3c4043; border-color: #dadce0; background: #fff; }
+.cs-table, .cs-steps li, .cs-box { background: #fff; border-color: #dadce0; }
+.cs-table th { color: #5f6368; background: #f8f9fa; } .cs-table td { color: #3c4043; border-color: #e8eaed; }
+.st.no { color: #5f6368; background: #f1f3f4; border-color: transparent; }
+.cs-toc a:hover { color: #1a73e8; border-color: #d2e3fc; }
+.cs-sec code, .cs-table code { color: #0b6b62; }
+.cs-pre { color: #3c4043; background: #f8f9fa; border-color: #e8eaed; }
+.st.ok { color: #137333; background: #e6f4ea; border-color: transparent; } .st.part { color: #8a5300; background: #fef7e0; border-color: transparent; }
+.cs-link, .cs-link:hover { color: #1a73e8; }
+.cs-code { color: #202124; } .cs-code .k { color: #ad3da4; } .cs-code .t { color: #0b6b9c; } .cs-code .s { color: #c41a16; } .cs-code .c { color: #5f6368; }
+.cs-hero h1 { color: #202124; }
+.font-mono, .cs-table th, .st, .pc-biome { font-family: inherit; letter-spacing: 0; text-transform: none; }
