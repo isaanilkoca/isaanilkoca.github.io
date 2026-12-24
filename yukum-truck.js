@@ -156,22 +156,13 @@ function fillCargo(group, box, r) {
 function stage(renderer, bounds) {
   const scene = new THREE.Scene();
   scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
-  const r = rng(77);
   const cx = (bounds.min.x + bounds.max.x) / 2, len = bounds.max.x - bounds.min.x, top = bounds.max.y;
 
-  const floor = new THREE.Mesh(new THREE.PlaneGeometry(len * 2.8, len * 2.8),
-    new THREE.MeshStandardMaterial({ color: 0x060a12, metalness: 0.25, roughness: 0.55, transparent: true, alphaMap: radialAlpha(0.02, 0.42) }));
+  // light page: only a soft contact shadow under the truck, no dark floor or blue glow
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(len * 2.8, len * 2.8), new THREE.ShadowMaterial({ color: 0x3c4043, opacity: 0.22 }));
   floor.rotation.x = -Math.PI / 2; floor.position.set(cx, 0, 0); floor.receiveShadow = true; scene.add(floor);
-  const pts = [];
-  for (let i = 0; i < 420; i++) { const a = r() * Math.PI * 2, d = 3 + r() * len; pts.push(cx + Math.cos(a) * d * 1.2, 0.01, Math.sin(a) * d * 0.7); }
-  const specks = new THREE.BufferGeometry(); specks.setAttribute('position', new THREE.Float32BufferAttribute(pts, 3));
-  scene.add(new THREE.Points(specks, new THREE.PointsMaterial({ color: 0x4f8dff, size: 0.05, transparent: true, opacity: 0.55, depthWrite: false })));
-  const glow = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex('rgba(40,110,255,0.9)'), transparent: true, opacity: 0.55, blending: THREE.AdditiveBlending, depthWrite: false }));
-  glow.material.opacity = 0.4; glow.scale.set(6, 3.6, 1); glow.position.set(bounds.max.x - 0.6, top * 0.62, -2.2); scene.add(glow);   // rim glow hugging the rear top corner
-  const under = new THREE.Mesh(new THREE.PlaneGeometry(len * 1.1, 6), new THREE.MeshBasicMaterial({ map: glowTex('rgba(30,90,255,0.55)'), transparent: true, blending: THREE.AdditiveBlending, depthWrite: false }));
-  under.rotation.x = -Math.PI / 2; under.position.set(cx, 0.02, 0); scene.add(under);
 
-  scene.add(new THREE.HemisphereLight(0x9fb8ff, 0x0a0c12, 0.6));
+  scene.add(new THREE.HemisphereLight(0xffffff, 0xdfe3e8, 0.9));
   const key = new THREE.DirectionalLight(0xfff1dc, 2.6); key.position.set(cx - 12, 14, 12); key.target.position.set(cx, 0, 0);
   key.castShadow = true; key.shadow.mapSize.set(2048, 2048);
   Object.assign(key.shadow.camera, { left: -len, right: len, top: len * 0.6, bottom: -len * 0.6, near: 1, far: 60 }); key.shadow.bias = -0.0004;
