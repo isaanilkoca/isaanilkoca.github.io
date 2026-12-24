@@ -81,3 +81,15 @@ main section h1, #hero h1 { background: none; color: #202124; -webkit-text-fill-
 .cs-code { color: #202124; } .cs-code .k { color: #ad3da4; } .cs-code .t { color: #0b6b9c; } .cs-code .s { color: #c41a16; } .cs-code .c { color: #5f6368; }
 .cs-hero h1 { color: #202124; }
 .font-mono, .cs-table th, .st, .pc-biome { font-family: inherit; letter-spacing: 0; text-transform: none; }
+
+/* simpler, smaller type and tighter spacing */
+#hero h1 { font-size: 1.75rem; line-height: 1.25; font-weight: 600; letter-spacing: -.01em; }
+#hero h1 + p, #hero .text-xl, #hero .text-lg { font-size: 1rem; line-height: 1.6; }
+#hero { padding-top: 7rem; padding-bottom: 2.5rem; }
+main > section:not(#hero) { padding-top: 2.75rem; padding-bottom: 2.75rem; }
+main section h2[class] { font-size: 1.25rem; line-height: 1.4; font-weight: 600; letter-spacing: 0; }
+main section h3[class] { font-size: 1rem; line-height: 1.5; font-weight: 600; }
+.cs-hero h1 { font-size: 1.6rem; font-weight: 600; letter-spacing: -.01em; }
+.cs-sec h2 { font-size: 1.2rem; font-weight: 600; letter-spacing: 0; }
+main section h2[class] + p { font-size: .95rem; margin-top: .5rem; }
+#hero h1 { margin-top: -1rem; } #hero h1 + p { margin-top: .75rem; }
